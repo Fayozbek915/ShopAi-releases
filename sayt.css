@@ -38,8 +38,8 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero .btn:hover{background:var(--soft)}
 .tugma{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 .boshqa{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff66}
-.rasmlar{position:relative;margin-right:calc(-1*max(20px,4vw) - max(0px,(100vw - 1240px)/2))}
-.oyna{width:100%;border-radius:14px 0 0 14px;box-shadow:0 30px 60px #0006}
+/* Dastur menyusi ham to‘q yashil: och ramka uni fondan ajratib turadi */
+.oyna{width:100%;padding:10px;border-radius:10px;background:var(--bg);box-shadow:0 30px 60px #0006}
 .hero .mobil{display:none}
 
 .ishlar{padding-block:clamp(64px,8vw,120px);display:grid;gap:clamp(56px,7vw,104px)}
@@ -95,7 +95,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:900px){
   .hero,article,article:nth-of-type(even),.pos .wrap,.yuklash .wrap,.savollar{grid-template-columns:minmax(0,1fr)}
   article:nth-of-type(even)>img{order:0}
-  .rasmlar{margin-left:6%}
 }
 @media(max-width:640px){
   nav{display:none}
@@ -103,6 +102,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .hero .btn{width:100%;padding:0 16px}
   .hero p{font-size:17px;margin:18px 0 26px}
   .mono img{border-width:8px 8px 18px}
+  .oyna{padding:6px;border-radius:6px}
   footer .bar{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media(pointer:coarse) and (max-width:900px){.hero .mobil{display:block;margin:18px 0 0;font-size:16px}}
