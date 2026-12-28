@@ -101,3 +101,20 @@ fetch("https://api.github.com/repos/Fayozbek915/ShopAi-releases/releases/latest"
     e.parentElement.hidden = false;
   }
 }).catch(() => {});
+
+// Sahifa pastga tushganda bo‘limlar navbat bilan chiqadi (ko‘rinishi sayt.css oxirida)
+if (matchMedia("(prefers-reduced-motion:no-preference)").matches) {
+  const kuzatuvchi = new IntersectionObserver((lar) => {
+    for (const { target: e, isIntersecting, boundingClientRect: r } of lar) {
+      if (!isIntersecting && r.top > 0) continue;  // hali pastda
+      e.classList.remove("kut");
+      kuzatuvchi.unobserve(e);
+    }
+  }, { rootMargin: "0px 0px -80px" });
+  for (const e of $$("main h2, main h3, main p:not(details p), main li, article > img, .mono, .chek, details")) {
+    if (e.parentElement.closest(".chek") || e.getBoundingClientRect().top < innerHeight) continue;
+    if (e.matches("li, details")) e.style.setProperty("--kech", `${[...e.parentElement.children].indexOf(e) * 0.09}s`);
+    e.classList.add("chiq", "kut");
+    kuzatuvchi.observe(e);
+  }
+}
